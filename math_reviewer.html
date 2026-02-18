@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GE1707 Modern Math Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06080f;
+    --surface: #0d1120;
+    --card: #111827;
+    --border: #1e2d4a;
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --cyan: #06b6d4;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --cream: #f1f5f9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    position: relative;
+  }
+
+  .course-tag {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border: 1px solid var(--blue);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 span { color: var(--blue); }
+
+  .subtitle { color: var(--muted); font-size: 0.9rem; }
+
+  /* Glow line */
+  .glow-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), transparent);
+    margin: 1.5rem 0 2rem;
+    opacity: 0.5;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--surface);
+    height: 2px;
+    margin-bottom: 2rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+  }
+
+  .tab:hover { border-color: var(--blue); color: var(--blue-light); }
+  .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 500; }
+
+  /* Section */
+  .section { display: none; animation: fadeUp 0.4s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+  }
+
+  .badge-blue { background: rgba(59,130,246,0.2); color: var(--blue-light); }
+  .badge-cyan { background: rgba(6,182,212,0.2); color: var(--cyan); }
+  .badge-green { background: rgba(16,185,129,0.2); color: var(--green); }
+  .badge-yellow { background: rgba(245,158,11,0.2); color: var(--yellow); }
+  .badge-purple { background: rgba(139,92,246,0.2); color: var(--purple); }
+
+  /* Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+  .card-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-body { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+  .card-example {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--surface);
+    border-left: 2px solid var(--cyan);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.8rem;
+    color: var(--text);
+    font-family: monospace;
+  }
+
+  /* Table */
+  .rev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .rev-table th {
+    background: var(--surface);
+    color: var(--blue-light);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rev-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .rev-table tr:hover td { background: var(--surface); }
+
+  .sym-cell {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-align: center;
+    font-family: monospace;
+  }
+
+  /* Pattern cards with accent border top */
+  .pattern-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .pattern-card.symmetry { border-top-color: var(--blue); }
+  .pattern-card.fractal { border-top-color: var(--cyan); }
+  .pattern-card.fibonacci { border-top-color: var(--yellow); }
+  .pattern-card.tessellation { border-top-color: var(--purple); }
+
+  .pattern-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .pattern-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .pattern-card .examples { margin-top: 0.6rem; font-size: 0.8rem; color: var(--text); }
+  .pattern-card .examples span { color: var(--cyan); }
+
+  /* Application blocks */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .app-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+
+  .app-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .app-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .app-card ul li {
+    font-size: 0.77rem;
+    color: var(--muted);
+    padding-left: 0.75rem;
+    position: relative;
+  }
+
+  .app-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+  }
+
+  /* Logic connectives */
+  .logic-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .logic-block .logic-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .logic-symbol {
+    width: 40px; height: 40px; min-width: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    color: var(--cyan);
+    font-family: monospace;
+    font-weight: 700;
+  }
+
+  .logic-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    color: var(--cream);
+  }
+
+  .logic-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.6rem; }
+
+  .logic-example {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.82rem;
+    font-family: monospace;
+    color: var(--text);
+  }
+
+  /* Info box */
+  .info-box {
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.84rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .info-box strong { color: var(--blue-light); }
+
+  /* Fibonacci sequence display */
+  .fib-sequence {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+    align-items: center;
+  }
+
+  .fib-num {
+    width: 42px; height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    color: var(--yellow);
+    background: var(--surface);
+    font-weight: 700;
+  }
+
+  .fib-dots {
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  /* Cheatsheet */
+  .cheat-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cheat-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    color: var(--blue-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .cheat-block ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+
+  .cheat-block ul li {
+    font-size: 0.83rem;
+    color: var(--text);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .cheat-block ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-size: 0.72rem;
+  }
+
+  /* Quiz */
+  .quiz-wrap { max-width: 700px; margin: 0 auto; }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .score-pill {
+    padding: 0.3rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .q-num {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .opts { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .opt {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.87rem;
+    transition: all 0.2s;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .opt:hover:not(:disabled) { border-color: var(--blue); color: var(--blue-light); }
+  .opt.correct { background: rgba(16,185,129,0.15); border-color: var(--green); color: #6ee7b7; }
+  .opt.wrong { background: rgba(239,68,68,0.15); border-color: var(--red); color: #fca5a5; }
+  .opt:disabled { cursor: default; }
+
+  .expl {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border-left: 2px solid var(--cyan);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.6;
+    display: none;
+  }
+
+  .expl.show { display: block; animation: fadeUp 0.3s ease; }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn:hover { background: var(--blue-light); color: var(--bg); }
+
+  .result-box {
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: none;
+  }
+
+  .result-box.show { display: block; animation: fadeUp 0.5s ease; }
+
+  .result-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--blue-light);
+    margin: 0.5rem 0;
+  }
+
+  .result-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .result-msg { color: var(--cream); font-size: 1rem; margin-bottom: 1.5rem; }
+
+  /* Math sentence comparison */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  .compare-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+
+  .compare-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    color: var(--cyan);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .compare-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-row:last-child { border: none; }
+  .compare-row .label { color: var(--muted); }
+  .compare-row .value { color: var(--text); font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="course-tag">GE1707 · Modern Mathematics · Exam Reviewer</div>
+    <h1>Math in our <span>World</span></h1>
+    <p class="subtitle">Handouts 01 & 02 — Patterns, Language, Logic & Symbols</p>
+  </header>
+  <div class="glow-divider"></div>
+
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showSection('patterns')">🌿 Patterns</button>
+    <button class="tab" onclick="showSection('applications')">⚙️ Applications</button>
+    <button class="tab" onclick="showSection('language')">📐 Math Language</button>
+    <button class="tab" onclick="showSection('symbols')">🔣 Symbols</button>
+    <button class="tab" onclick="showSection('logic')">🔗 Logic</button>
+    <button class="tab" onclick="showSection('cheatsheet')">📋 Cheat Sheet</button>
+    <button class="tab" onclick="showSection('quiz')">🎯 Quiz</button>
+  </div>
+
+  <!-- PATTERNS -->
+  <div class="section active" id="patterns">
+    <div class="section-title">🌿 Patterns in Nature <span class="badge badge-green">Handout 01</span></div>
+    <div class="info-box"><strong>💡 What is a Pattern?</strong> Patterns can be sequences or designs that are orderly and repeat. But more broadly, a pattern is <em>anything that is not random</em>. Even irregular spots on a giraffe count as a pattern!</div>
+
+    <div class="pattern-card symmetry">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <h3>🔵 Symmetry</h3><span class="badge badge-blue">Pattern Type 1</span>
+      </div>
+      <p>When different sides of something are alike. Can be mirror images (2 sides like our bodies), symmetrical on several sides (inside of an apple), or symmetrical on all sides (cube faces).</p>
+      <div class="examples"><span>Examples:</span> Human body, sea star, snowflake (6-fold symmetry), water droplet splash</div>
+      <div class="card-example">💡 Snowflakes have SIX-FOLD symmetry — but why remains somewhat a mystery!</div>
+    </div>
+
+    <div class="pattern-card fractal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <h3>🌀 Fractals & Spirals</h3><span class="badge badge-cyan">Pattern Type 2</span>
+      </div>
+      <p><strong style="color:var(--cream)">Fractals</strong> are 'never-ending' patterns that repeat indefinitely as the pattern is iterated on an infinitely smaller scale. <strong style="color:var(--cream)">Spirals</strong> are common in living things. The <em>logarithmic spiral</em> gets smaller as it goes.</p>
+      <div class="examples"><span>Fractals:</span> Trees, rivers, mountains, shells, clouds, leaves, lightning<br><span>Spirals:</span> Sheep horns, nautilus shell, hurricanes, galaxies, seashells</div>
+    </div>
+
+    <div class="pattern-card fibonacci">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <h3>🐚 Fibonacci Patterns</h3><span class="badge badge-yellow">Pattern Type 3</span>
+      </div>
+      <p>Each number is the sum of the two numbers before it. It appears widely in nature — from plant branching to bee genealogy.</p>
+      <div class="fib-sequence">
+        <div class="fib-num">1</div>
+        <div class="fib-num">1</div>
+        <div class="fib-num">2</div>
+        <div class="fib-num">3</div>
+        <div class="fib-num">5</div>
+        <div class="fib-num">8</div>
+        <div class="fib-num">13</div>
+        <div class="fib-num">21</div>
+        <div class="fib-dots">…</div>
+      </div>
+      <div class="examples"><span>Rule:</span> 1+1=2, 1+2=3, 2+3=5, 3+5=8 …<br><span>Nature:</span> Tree branching, honeybee family tree genealogy</div>
+      <div class="card-example">🐝 Drone bee: 1 parent → 2 grandparents → 3 great-grandparents = 1, 1, 2, 3, 5…</div>
+    </div>
+
+    <div class="pattern-card tessellation">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <h3>🔷 Tessellations</h3><span class="badge badge-purple">Pattern Type 4</span>
+      </div>
+      <p>Patterns formed by repeated cubes or tiles. Can occur in both living and non-living things.</p>
+      <div class="examples"><span>Examples:</span> Honeycomb, fish scales, brick walls, tile floors</div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS -->
+  <div class="section" id="applications">
+    <div class="section-title">⚙️ The Use of Mathematics <span class="badge badge-blue">Handout 01</span></div>
+    <div class="info-box"><strong>💡 Exam Tip:</strong> You may be asked to classify a given application into Technology, Engineering, Media, Medicine, or Finance. Know the key description for each field.</div>
+
+    <div class="app-grid">
+      <div class="app-card">
+        <h4>💻 Technology</h4>
+        <ul>
+          <li>Predicting the Weather</li>
+          <li>Internet and Phones</li>
+          <li>Computers</li>
+          <li>Public Key Cryptography</li>
+          <li>Satellite Navigation</li>
+          <li>Digital Music</li>
+          <li>Search Engines</li>
+          <li>Speech Recognition</li>
+          <li>Image Compression</li>
+          <li>Measuring Time</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <h4>🔧 Engineering</h4>
+        <ul>
+          <li>Construction</li>
+          <li>Automotive Design</li>
+          <li>Building Bridges</li>
+          <li>Robotics</li>
+          <li>Roller Coaster Design</li>
+          <li>Computer Circuits</li>
+          <li>Rockets & Satellites</li>
+          <li>Microwaves</li>
+          <li>Surveying</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <h4>🎬 Media</h4>
+        <ul>
+          <li>Reading CDs and DVDs</li>
+          <li>Digital Music</li>
+          <li>Making Music</li>
+          <li>Movie Graphics</li>
+          <li>Polling and Voting</li>
+          <li>Music Shuffling</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <h4>🏥 Medicine & Health</h4>
+        <ul>
+          <li>MRI and Tomography</li>
+          <li>Neurology</li>
+          <li>Epidemics Analysis</li>
+          <li>Pharmacy & Medicine</li>
+          <li>Population Dynamics</li>
+          <li>Plastic Surgery</li>
+          <li>Counting Calories</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <h4>💰 Finance & Business</h4>
+        <ul>
+          <li>Supply Chains</li>
+          <li>Finance and Banking</li>
+          <li>Gambling and Betting</li>
+          <li>Insurance</li>
+          <li>Fraud Detection</li>
+          <li>Big Data</li>
+          <li>Pricing Strategies</li>
+          <li>Game Theory</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Key definitions per field:</strong><br>
+      <strong>Technology</strong> — Modern tech depends on math; GPS must know speed of light (determined via math + statistics).<br>
+      <strong>Engineering</strong> — Math is used to design, develop, maintain, and model real-life situations.<br>
+      <strong>Media</strong> — Math includes camera lens shapes, proportion/scale for movie sets, and numbers in advertising.<br>
+      <strong>Medicine</strong> — Advanced medical devices rely on statistics; consumer devices sold based on math-driven surveys.<br>
+      <strong>Finance</strong> — Business math is necessary for profitable operations and accurate record keeping.
+    </div>
+  </div>
+
+  <!-- MATH LANGUAGE -->
+  <div class="section" id="language">
+    <div class="section-title">📐 Mathematical Language <span class="badge badge-cyan">Handout 02</span></div>
+    <div class="info-box"><strong>💡 Key Idea:</strong> Math is a language! It has vocabulary (expressions/numbers) and sentences (statements). Just like English, it has nouns, verbs, and sentences.</div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-label">Characteristic 1</div>
+        <div class="card-title">Precise</div>
+        <div class="card-body">Able to make very fine distinctions. No ambiguity — each symbol or expression has a clear, specific meaning.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Characteristic 2</div>
+        <div class="card-title">Concise</div>
+        <div class="card-body">Able to say things briefly. Complex ideas can be expressed with just a few symbols.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Characteristic 3</div>
+        <div class="card-title">Powerful</div>
+        <div class="card-body">Able to express complex thoughts with relative ease. A single equation can represent entire laws of the universe.</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:2rem">English ↔ Math Analogy</div>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h4>English</h4>
+        <div class="compare-row"><span class="label">Name for a thing:</span><span class="value">NOUN</span></div>
+        <div class="compare-row"><span class="label">Examples:</span><span class="value">Carol, Manila, book</span></div>
+        <div class="compare-row"><span class="label">Complete thought:</span><span class="value">SENTENCE</span></div>
+        <div class="compare-row"><span class="label">Example:</span><span class="value">Carol loves math.</span></div>
+        <div class="compare-row"><span class="label">Action word:</span><span class="value">VERB (loves)</span></div>
+      </div>
+      <div class="compare-card">
+        <h4>Mathematics</h4>
+        <div class="compare-row"><span class="label">Name for a thing:</span><span class="value">EXPRESSION</span></div>
+        <div class="compare-row"><span class="label">Examples:</span><span class="value">5, 2+3, 10/2</span></div>
+        <div class="compare-row"><span class="label">Complete thought:</span><span class="value">SENTENCE</span></div>
+        <div class="compare-row"><span class="label">Example:</span><span class="value">3 + 4 = 7</span></div>
+        <div class="compare-row"><span class="label">Action word:</span><span class="value">VERB (=, <, >)</span></div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>🔑 Expression vs. Sentence:</strong><br>
+      An <strong>expression</strong> does NOT state a complete thought — you cannot say it is true or false. (e.g., 5, 2+3, √4)<br>
+      A <strong>sentence</strong> DOES state a complete thought — it can be TRUE, FALSE, or SOMETIMES TRUE. (e.g., 3+4=7 is TRUE; 1+2=4 is FALSE; x=2 is SOMETIMES TRUE)
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem">The Three Meanings of "Is"</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-label">Meaning 1 — Equals (=)</div>
+        <div class="card-title">"5 is the square root of 25"</div>
+        <div class="card-body">"Is" means EQUALS. Two objects that are the same thing.</div>
+        <div class="card-example">5 = √25</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Meaning 2 — Property (&lt;, &gt;)</div>
+        <div class="card-title">"5 is less than 10"</div>
+        <div class="card-body">"Is" specifies a property (like an adjective). Used with relations like &lt; or &gt;.</div>
+        <div class="card-example">5 < 10</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Meaning 3 — Element Of (∈)</div>
+        <div class="card-title">"5 is a prime number"</div>
+        <div class="card-body">"Is" means "is an example of" — belongs to a set.</div>
+        <div class="card-example">5 ∈ P (set of primes)</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem">Sets, Functions & Relations</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-label">Concept 1</div>
+        <div class="card-title">Sets</div>
+        <div class="card-body">A collection of objects. Members of a set are called <strong style="color:var(--cream)">elements</strong>. The symbol ∈ means "is an element of."</div>
+        <div class="card-example">5 ∈ P means "5 is an element of the set of primes"</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Concept 2</div>
+        <div class="card-title">Functions</div>
+        <div class="card-body">A mathematical transformation that takes one object and turns it into another. "The square root of" transforms a number into another number.</div>
+        <div class="card-example">√25 = 5 (transforms 25 → 5)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Concept 3</div>
+        <div class="card-title">Relations</div>
+        <div class="card-body">A mathematical "object" that behaves like an adjective — it describes a property or relationship between numbers. Examples: =, &lt;, ∈</div>
+        <div class="card-example">"Less than" → combined with "is" → "is less than" → symbol &lt;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYMBOLS -->
+  <div class="section" id="symbols">
+    <div class="section-title">🔣 Mathematical Symbols <span class="badge badge-purple">Handout 02</span></div>
+    <div class="info-box"><strong>💡 Exam Tip:</strong> Know the symbol, its meaning, AND be able to read an example using it. Pay attention to the difference between ≈ (approximately equal) and = (equals), and ≠ (not equal).</div>
+
+    <table class="rev-table">
+      <thead>
+        <tr><th style="width:80px">Symbol</th><th>Meaning</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="sym-cell">+</td><td>Add</td><td>3 + 7 = 10</td></tr>
+        <tr><td class="sym-cell">−</td><td>Subtract</td><td>5 − 2 = 3</td></tr>
+        <tr><td class="sym-cell">×</td><td>Multiply</td><td>4 × 3 = 12</td></tr>
+        <tr><td class="sym-cell">÷ /</td><td>Divide</td><td>20 ÷ 5 = 4</td></tr>
+        <tr><td class="sym-cell">( )</td><td>Grouping symbols</td><td>2(a − 3)</td></tr>
+        <tr><td class="sym-cell">[ ]</td><td>Grouping symbols</td><td>2[ a − 3(b+c) ]</td></tr>
+        <tr><td class="sym-cell">{ }</td><td>Set symbols</td><td>{1, 2, 3}</td></tr>
+        <tr><td class="sym-cell">π</td><td>Pi</td><td>A = πr²</td></tr>
+        <tr><td class="sym-cell">∞</td><td>Infinity</td><td>∞ is endless</td></tr>
+        <tr><td class="sym-cell">=</td><td>Equals</td><td>1 + 1 = 2</td></tr>
+        <tr><td class="sym-cell">≈</td><td>Approximately equal to</td><td>π ≈ 3.14</td></tr>
+        <tr><td class="sym-cell">≠</td><td>Not equal to</td><td>π ≠ 2</td></tr>
+        <tr><td class="sym-cell">&lt; ≤</td><td>Less than / Less than or equal to</td><td>2 &lt; 3</td></tr>
+        <tr><td class="sym-cell">&gt; ≥</td><td>Greater than / Greater than or equal to</td><td>5 &gt; 1</td></tr>
+        <tr><td class="sym-cell">√</td><td>Square root ("radical")</td><td>√4 = 2</td></tr>
+        <tr><td class="sym-cell">°</td><td>Degrees</td><td>20°</td></tr>
+        <tr><td class="sym-cell">∴</td><td>Therefore</td><td>a = b ∴ b = a</td></tr>
+        <tr><td class="sym-cell">∈</td><td>Is an element of</td><td>5 ∈ P</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LOGIC -->
+  <div class="section" id="logic">
+    <div class="section-title">🔗 Logical Connectives <span class="badge badge-yellow">Handout 02</span></div>
+    <div class="info-box"><strong>💡 What is a Logical Connective?</strong> A symbol or word used to connect two or more sentences. Each can be expressed as a <strong>truth function</strong>. Know the 4 connectives, their symbols, and key words.</div>
+
+    <div class="logic-block">
+      <div class="logic-head">
+        <div class="logic-symbol">~</div>
+        <div>
+          <div class="logic-name">1. Negation</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Key word: NOT</div>
+        </div>
+      </div>
+      <div class="logic-desc">The <strong style="color:var(--cream)">opposite</strong> of a statement, usually employing the word <em>not</em>. Symbol: <strong style="color:var(--cyan)">~</strong></div>
+      <div class="logic-example">
+        p: "Today is Monday" → ~p: "Today is <strong>not</strong> Monday"<br>
+        p: "It is raining." → ~p: "It is <strong>not</strong> raining."
+      </div>
+    </div>
+
+    <div class="logic-block">
+      <div class="logic-head">
+        <div class="logic-symbol">∧</div>
+        <div>
+          <div class="logic-name">2. Conjunction</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Key word: AND</div>
+        </div>
+      </div>
+      <div class="logic-desc">A compound sentence formed by using the word <em>and</em> to join two simple sentences. Symbol: <strong style="color:var(--cyan)">∧</strong>. Written as <strong style="color:var(--cyan)">p ∧ q</strong>.</div>
+      <div class="logic-example">
+        p: "Mariella eats fries."<br>
+        q: "Mae drinks soda."<br>
+        p ∧ q: "Mariella eats fries <strong>and</strong> Mae drinks soda."
+      </div>
+    </div>
+
+    <div class="logic-block">
+      <div class="logic-head">
+        <div class="logic-symbol">∨</div>
+        <div>
+          <div class="logic-name">3. Disjunction</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Key word: OR</div>
+        </div>
+      </div>
+      <div class="logic-desc">A compound sentence formed by using the word <em>or</em> to join two simple sentences. Symbol: <strong style="color:var(--cyan)">∨</strong>. Written as <strong style="color:var(--cyan)">p ∨ q</strong>.</div>
+      <div class="logic-example">
+        p: "The clock is slow."<br>
+        q: "The time is correct."<br>
+        p ∨ q: "The clock is slow <strong>or</strong> the time is correct."
+      </div>
+    </div>
+
+    <div class="logic-block">
+      <div class="logic-head">
+        <div class="logic-symbol">⇒</div>
+        <div>
+          <div class="logic-name">4. Implication</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Key word: IF...THEN</div>
+        </div>
+      </div>
+      <div class="logic-desc">If <strong style="color:var(--cream)">p</strong> is true, then <strong style="color:var(--cream)">q</strong> must also be true. Symbol: <strong style="color:var(--cyan)">⇒</strong>. Written as <strong style="color:var(--cyan)">p ⇒ q</strong>. The <strong style="color:var(--cream)">premise</strong> is p; the <strong style="color:var(--cream)">conclusion</strong> is q.</div>
+      <div class="logic-example">
+        p: "Helen finishes her homework."<br>
+        q: "Helen cleans her room."<br>
+        p ⇒ q: "<strong>If</strong> Helen finishes her homework, <strong>then</strong> she will clean her room."<br>
+        (Also valid): "Helen will clean her room, if she finishes her homework."
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:1rem">
+      <strong>🧠 Quick Reference — Logical Connectives:</strong><br>
+      ~ = NOT (negation) &nbsp;|&nbsp; ∧ = AND (conjunction) &nbsp;|&nbsp; ∨ = OR (disjunction) &nbsp;|&nbsp; ⇒ = IF...THEN (implication)
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div class="section" id="cheatsheet">
+    <div class="section-title">📋 Quick Cheat Sheet</div>
+
+    <div class="cheat-block">
+      <h3>🌿 4 Types of Patterns in Nature</h3>
+      <ul>
+        <li><strong style="color:var(--cream)">Symmetry</strong> — different sides alike; snowflake = 6-fold symmetry</li>
+        <li><strong style="color:var(--cream)">Fractals</strong> — never-ending repeating patterns (trees, lightning, rivers)</li>
+        <li><strong style="color:var(--cream)">Spirals</strong> — logarithmic spiral gets smaller as it goes (nautilus, galaxies)</li>
+        <li><strong style="color:var(--cream)">Fibonacci</strong> — each number = sum of two before it: 1,1,2,3,5,8,13,21…</li>
+        <li><strong style="color:var(--cream)">Tessellations</strong> — patterns from repeated cubes or tiles</li>
+      </ul>
+    </div>
+
+    <div class="cheat-block">
+      <h3>⚙️ 5 Areas Where Math Is Applied</h3>
+      <ul>
+        <li><strong style="color:var(--cream)">Technology</strong> — GPS, internet, computers, cryptography, speech recognition</li>
+        <li><strong style="color:var(--cream)">Engineering</strong> — construction, robotics, bridges, rockets, automotive design</li>
+        <li><strong style="color:var(--cream)">Media</strong> — digital music, movie graphics, polling, CDs/DVDs</li>
+        <li><strong style="color:var(--cream)">Medicine</strong> — MRI, neurology, epidemics, pharmacy, population dynamics</li>
+        <li><strong style="color:var(--cream)">Finance</strong> — banking, insurance, fraud detection, big data, game theory</li>
+      </ul>
+    </div>
+
+    <div class="cheat-block">
+      <h3>📐 3 Characteristics of Math Language</h3>
+      <ul>
+        <li><strong style="color:var(--cream)">Precise</strong> — makes very fine distinctions</li>
+        <li><strong style="color:var(--cream)">Concise</strong> — says things briefly</li>
+        <li><strong style="color:var(--cream)">Powerful</strong> — expresses complex thoughts with ease</li>
+      </ul>
+    </div>
+
+    <div class="cheat-block">
+      <h3>📝 Expression vs. Sentence</h3>
+      <ul>
+        <li><strong style="color:var(--cream)">Expression</strong> = math NOUN — names an object, cannot be true/false (e.g., 5, 2+3)</li>
+        <li><strong style="color:var(--cream)">Sentence</strong> = complete thought — can be TRUE, FALSE, or SOMETIMES TRUE (e.g., 3+4=7)</li>
+        <li>The VERB in a math sentence is the = sign (or &lt;, &gt;, etc.)</li>
+        <li>x+3=3+x is <em>always true</em>; x=2 is <em>sometimes true</em>; 1+2=4 is <em>always false</em></li>
+      </ul>
+    </div>
+
+    <div class="cheat-block">
+      <h3>🔗 4 Logical Connectives (Symbol + Key Word)</h3>
+      <ul>
+        <li><strong style="color:var(--cyan)">~</strong> Negation → NOT</li>
+        <li><strong style="color:var(--cyan)">∧</strong> Conjunction → AND (p ∧ q)</li>
+        <li><strong style="color:var(--cyan)">∨</strong> Disjunction → OR (p ∨ q)</li>
+        <li><strong style="color:var(--cyan)">⇒</strong> Implication → IF...THEN (p ⇒ q); p = premise, q = conclusion</li>
+      </ul>
+    </div>
+
+    <div class="cheat-block">
+      <h3>🔣 Key Symbols to Memorize</h3>
+      <ul>
+        <li>∈ = "is an element of" (sets)</li>
+        <li>∴ = "therefore"</li>
+        <li>≈ = approximately equal | ≠ = not equal</li>
+        <li>∞ = infinity | √ = square root (radical)</li>
+        <li>π ≈ 3.14159…</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="quiz">
+    <div class="section-title">🎯 Practice Quiz <span class="badge badge-blue">15 Questions</span></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta">
+        <span id="qProgressText">Question 1 of 15</span>
+        <span class="score-pill">Score: <span id="scoreDisp">0</span>/15</span>
+      </div>
+      <div id="quizArea"></div>
+      <div class="result-box" id="resultBox">
+        <div class="result-sub">YOUR FINAL SCORE</div>
+        <div class="result-big" id="finalScore">0/15</div>
+        <div class="result-msg" id="resultMsg"></div>
+        <button class="btn" onclick="restartQuiz()">Try Again 🔄</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Which type of pattern is described as 'never-ending' and repeats indefinitely on an infinitely smaller scale?",
+    opts: ["Tessellations", "Symmetry", "Fractals", "Spirals"],
+    ans: 2,
+    expl: "Fractals are 'never-ending' patterns that repeat indefinitely as the pattern is iterated on an infinitely smaller scale. Examples include trees, rivers, lightning, and clouds."
+  },
+  {
+    q: "The Fibonacci sequence goes: 1, 1, 2, 3, 5, 8 … What comes next?",
+    opts: ["11", "12", "13", "10"],
+    ans: 2,
+    expl: "Each Fibonacci number is the sum of the two before it. 5 + 8 = 13. The sequence continues: 13, 21, 34…"
+  },
+  {
+    q: "A snowflake is a well-known example of which type of pattern?",
+    opts: ["Fibonacci pattern", "Tessellation", "Fractal", "Symmetry (6-fold)"],
+    ans: 3,
+    expl: "Snowflakes have six-fold symmetry — they look the same from 6 directions. Why this occurs is still somewhat of a mystery."
+  },
+  {
+    q: "Which area of mathematics application is concerned with GPS, public key cryptography, and speech recognition?",
+    opts: ["Engineering", "Technology", "Media", "Finance"],
+    ans: 1,
+    expl: "Technology applications include GPS (which requires knowing the speed of light via math), public key cryptography, speech recognition, satellite navigation, and more."
+  },
+  {
+    q: "In the language of mathematics, what is the equivalent of an English NOUN?",
+    opts: ["A sentence", "A verb", "An expression", "A relation"],
+    ans: 2,
+    expl: "An expression is the mathematical analog of an English noun. It names a mathematical object (like 5, 2+3, or √4) but does NOT state a complete thought."
+  },
+  {
+    q: "Which characteristic of mathematical language means it is 'able to say things briefly'?",
+    opts: ["Precise", "Powerful", "Concise", "Universal"],
+    ans: 2,
+    expl: "Concise means able to say things briefly. Precise = fine distinctions. Powerful = express complex thoughts with ease."
+  },
+  {
+    q: "The mathematical sentence '3 + 4 = 7' — what is the VERB?",
+    opts: ["3 + 4", "7", "= (equals sign)", "The whole sentence"],
+    ans: 2,
+    expl: "In mathematical sentences, the verb is the '=' sign (or other relational symbols like <, >). Just like English sentences need a verb, math sentences need a relational symbol."
+  },
+  {
+    q: "The sentence 'x + 3 = 3 + x' is best described as:",
+    opts: ["Always false", "Sometimes true/sometimes false", "Always true", "An expression, not a sentence"],
+    ans: 2,
+    expl: "x + 3 = 3 + x is always true because of the commutative property of addition — no matter what x is, both sides are equal."
+  },
+  {
+    q: "In the sentence '5 is a prime number,' the word 'is' is best translated as which mathematical symbol?",
+    opts: ["= (equals)", "< (less than)", "∈ (is an element of)", "≈ (approximately equal)"],
+    ans: 2,
+    expl: "When 'is' means 'is an example of' or 'is a member of a category,' it corresponds to ∈ (is an element of). 5 ∈ P where P is the set of prime numbers."
+  },
+  {
+    q: "Which logical connective uses the symbol ∧ and the key word AND?",
+    opts: ["Negation", "Conjunction", "Disjunction", "Implication"],
+    ans: 1,
+    expl: "Conjunction (∧) joins two sentences with AND. Example: 'p ∧ q: Mariella eats fries AND Mae drinks soda.'"
+  },
+  {
+    q: "The negation (~) of the statement 'It is raining' is:",
+    opts: ["It will rain", "It is not raining", "It was raining", "It might rain"],
+    ans: 1,
+    expl: "Negation (~) is the opposite of a statement, using the word NOT. ~p of 'It is raining' = 'It is NOT raining.'"
+  },
+  {
+    q: "In an implication (p ⇒ q), what are p and q called respectively?",
+    opts: ["Subject and predicate", "Premise and conclusion", "Hypothesis and theorem", "Antecedent and consequent"],
+    ans: 1,
+    expl: "In implication p ⇒ q: p is the PREMISE (the 'if' part) and q is the CONCLUSION (the 'then' part)."
+  },
+  {
+    q: "What does the symbol ∴ mean in mathematics?",
+    opts: ["Infinity", "Therefore", "Approximately equal", "Is an element of"],
+    ans: 1,
+    expl: "∴ means 'therefore.' Example: a = b ∴ b = a (a equals b, therefore b equals a)."
+  },
+  {
+    q: "A function in mathematics is best described as:",
+    opts: ["A collection of objects", "A relationship between two sets", "A mathematical transformation of an object into another", "A compound logical statement"],
+    ans: 2,
+    expl: "A function is, roughly speaking, a mathematical transformation — it takes a mathematical object and transforms it into another. Example: √(square root of) transforms 25 into 5."
+  },
+  {
+    q: "Which application of math is associated with MRI, epidemics analysis, and population dynamics?",
+    opts: ["Technology", "Engineering", "Finance and Business", "Medicine and Health"],
+    ans: 3,
+    expl: "Medicine and Health applications include MRI and Tomography, Neurology, Epidemics Analysis, Population Dynamics, Pharmacy, and more. Advanced medical devices rely on math and statistics."
+  }
+];
+
+let currentQ = 0, score = 0;
+
+function renderQ() {
+  if (currentQ >= questions.length) { showResult(); return; }
+  const q = questions[currentQ];
+  document.getElementById('progressBar').style.width = Math.round((currentQ/questions.length)*100) + '%';
+  document.getElementById('qProgressText').textContent = `Question ${currentQ+1} of ${questions.length}`;
+
+  const optsHTML = q.opts.map((o,i) =>
+    `<button class="opt" onclick="pick(${i})" id="o${i}">${o}</button>`
+  ).join('');
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="q-card">
+      <div class="q-num">Question ${currentQ+1} of ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts">${optsHTML}</div>
+      <div class="expl" id="expl">${q.expl}</div>
+    </div>
+    <button class="btn" id="nxt" style="display:none" onclick="nextQ()">Next →</button>
+  `;
+}
+
+function pick(sel) {
+  const q = questions[currentQ];
+  document.querySelectorAll('.opt').forEach(o => o.disabled = true);
+  document.getElementById('o'+sel).classList.add(sel===q.ans?'correct':'wrong');
+  if(sel!==q.ans) document.getElementById('o'+q.ans).classList.add('correct');
+  if(sel===q.ans) score++;
+  document.getElementById('scoreDisp').textContent = score;
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('nxt').style.display = 'inline-block';
+}
+
+function nextQ() { currentQ++; renderQ(); }
+
+function showResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('progressBar').style.width = '100%';
+  const rb = document.getElementById('resultBox');
+  rb.classList.add('show');
+  document.getElementById('finalScore').textContent = `${score}/15`;
+  const pct = (score/15)*100;
+  document.getElementById('resultMsg').textContent =
+    pct>=80 ? "🌟 Excellent! You're ready for the exam!" :
+    pct>=60 ? "👍 Good! Review the sections you struggled with." :
+    "📚 Keep going — review the cheat sheet and try again!";
+}
+
+function restartQuiz() {
+  currentQ=0; score=0;
+  document.getElementById('scoreDisp').textContent='0';
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('progressBar').style.width='0%';
+  renderQ();
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='quiz' && currentQ===0) renderQ();
+}
+
+renderQ();
+</script>
+</body>
+</html>
